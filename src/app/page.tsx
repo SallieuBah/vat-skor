@@ -1,69 +1,109 @@
-import Image from "next/image";
+import Link from "next/link";
+import { EnergyLabel } from "@/components/EnergyLabel";
+
+const questions = [
+  {
+    who: "Fabrika",
+    icon: "🏭",
+    q: "Rakiplerime göre ne kadar verimliyim? Nereden başlamalıyım?",
+  },
+  {
+    who: "Banka",
+    icon: "🏦",
+    q: "Verdiğim yeşil kredi gerçekten tasarruf ettirecek mi?",
+  },
+  {
+    who: "İhracat alıcısı",
+    icon: "🌍",
+    q: "Tedarikçimin enerji ve karbon performansı nerede?",
+  },
+];
+
+const steps = [
+  { n: "1", t: "Veriyi gir", d: "Sektör, üretim, elektrik ve doğalgaz tüketimi." },
+  { n: "2", t: "Notunu gör", d: "Sektördeki benzerlerle kıyaslı A–G notu." },
+  { n: "3", t: "A'ya ilerle", d: "Not etkisi ve kazancıyla proje yol haritası." },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-[1.2fr_1fr] md:py-24">
+        <div>
+          <p className="mb-4 font-display text-lg font-medium uppercase tracking-widest text-accent">
+            Sanayi tesisleri için enerji performans notu
+          </p>
+          <h1 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+            Binaların kimliği var.
+            <br />
+            Artık fabrikaların da <span className="text-accent">notu</span> olacak.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+          <p className="mt-6 text-2xl text-cream/80">Ve bu notu VAT verecek.</p>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Link
+              href="/degerlendir"
+              className="rounded-xl bg-accent px-8 py-4 font-display text-xl font-bold text-navy shadow-lg shadow-accent/20 transition hover:brightness-110"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Tesisini notla →
+            </Link>
+            <Link
+              href="/is-modeli"
+              className="rounded-xl border border-cream/30 px-8 py-4 font-display text-xl font-semibold hover:border-cream/60"
             >
-              Learning
-            </a>{" "}
-            center.
+              İş modeli
+            </Link>
+          </div>
+        </div>
+        <div className="rounded-2xl bg-navy-2 p-6 shadow-2xl ring-1 ring-white/10 sm:p-8">
+          <div className="mb-4 flex items-baseline justify-between">
+            <span className="font-display text-xl font-bold">Enerji Performans Notu</span>
+            <span className="text-sm text-cream/60">VAT Skor</span>
+          </div>
+          <EnergyLabel className="w-full" />
+          <div className="mt-4 flex justify-between text-sm text-cream/60">
+            <span>Daha verimli</span>
+            <span>Daha az verimli</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-navy-2 py-16">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="text-3xl font-bold sm:text-4xl">Sorun: Üç taraf, cevapsız üç soru</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {questions.map((x) => (
+              <div key={x.who} className="rounded-2xl bg-navy p-8 ring-1 ring-white/10">
+                <div className="text-4xl" aria-hidden>
+                  {x.icon}
+                </div>
+                <h3 className="mt-4 text-2xl font-bold text-orange">{x.who}</h3>
+                <p className="mt-3 text-xl leading-relaxed text-cream/90">“{x.q}”</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-10 max-w-3xl text-xl text-cream/80">
+            Türkiye&apos;de binaların Enerji Kimlik Belgesi var, fabrikaların yok. VAT Skor bu boşluğu tek bir harfle
+            doldurur: arkasında sektörel kıyaslama olan, açıklanabilir bir enerji notu.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <h2 className="text-3xl font-bold sm:text-4xl">Nasıl çalışır?</h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {steps.map((s) => (
+            <div key={s.n} className="flex gap-5">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent font-display text-2xl font-bold text-navy">
+                {s.n}
+              </span>
+              <div>
+                <h3 className="text-2xl font-bold">{s.t}</h3>
+                <p className="mt-1 text-lg text-cream/75">{s.d}</p>
+              </div>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }
