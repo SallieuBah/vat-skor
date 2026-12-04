@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { Moon, Sun } from "lucide-react";
-import { useSyncExternalStore } from "react";
+import { useLayoutEffect, useSyncExternalStore } from "react";
 import { THEME_KEY as KEY } from "@/lib/theme";
 
 type Theme = "dark" | "light";
@@ -26,6 +26,38 @@ function setTheme(t: Theme) {
     // storage may be unavailable (private mode)
   }
   listeners.forEach((fn) => fn());
+}
+
+function stored(): Theme {
+  try {
+    return localStorage.getItem(KEY) === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
+}
+
+/**
+ * Keeps <html data-theme> in line with the saved choice. Needed because if React
+ * has to re-render the document (e.g. a host injects markup into <head>),
+ * the attribute set by the inline script is dropped.
+ */
+export function ThemeSync() {
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const apply = () => {
+      const want = stored();
+      if (read() !== want) {
+        if (want === "light") root.dataset.theme = "light";
+        else delete root.dataset.theme;
+        listeners.forEach((fn) => fn());
+      }
+    };
+    apply();
+    const obs = new MutationObserver(apply);
+    obs.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => obs.disconnect();
+  }, []);
+  return null;
 }
 
 export function ThemeToggle() {

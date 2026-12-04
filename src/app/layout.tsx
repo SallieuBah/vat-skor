@@ -5,6 +5,7 @@ import { DemoNotice } from "@/components/DemoNotice";
 import { BrandMark } from "@/components/BrandMark";
 import { Spotlight } from "@/components/Spotlight";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { ThemeSync } from "@/components/ThemeToggle";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans text-cream">
         <SiteHeader />
         <Spotlight />
+        <ThemeSync />
         <main className="relative z-10 flex-1">{children}</main>
         <footer className="no-print relative z-10 mt-16 border-t border-cream/10 px-6 py-10">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-sm text-cream/60 md:flex-row">
