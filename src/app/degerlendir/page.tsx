@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import { DemoNotice } from "@/components/DemoNotice";
+import { Reveal } from "@/components/motion";
 import { FacilityForm } from "./FacilityForm";
 
 export const metadata: Metadata = { title: "Tesisini notla — VAT Skor" };
 
 export default function DegerlendirPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-12">
-      <h1 className="text-4xl font-bold sm:text-5xl">Tesisini notla</h1>
-      <p className="mt-3 text-xl text-cream/75">
-        Son 12 aylık verilerinizi girin. Tesisiniz sektördeki benzerleriyle kıyaslanıp A&apos;dan G&apos;ye notlanır.
-      </p>
-      <DemoNotice className="mt-4" />
-      <div className="mt-10 rounded-2xl bg-navy-2 p-6 ring-1 ring-white/10 sm:p-10">
+    <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
+      <Reveal>
+        <p className="font-display text-lg font-semibold tracking-widest text-accent uppercase">Değerlendirme</p>
+        <h1 className="mt-2 text-4xl font-bold sm:text-6xl">Tesisini notla</h1>
+        <p className="mt-4 max-w-3xl text-xl text-cream/70">
+          Son 12 aylık verilerinizi girin. Notunuz sağda <strong className="text-cream">anında</strong> hesaplanır; ayrıntılı rapor ve
+          yol haritası için &ldquo;Notumu hesapla&rdquo;ya basın.
+        </p>
+        <DemoNotice className="mt-5" />
+      </Reveal>
+      <div className="mt-10">
         <FacilityForm />
       </div>
     </div>

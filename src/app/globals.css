@@ -7,6 +7,8 @@
   --color-cream: #f3f0e8;
   --color-accent: #2fb36b;
   --color-orange: #f28c28;
+  --color-vat-blue: #2462ab;
+  --color-vat-gray: #666866;
   --color-grade-a: #1a9850;
   --color-grade-b: #66bd63;
   --color-grade-c: #a6d96a;
@@ -16,19 +18,95 @@
   --color-grade-g: #d73027;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
+
+  --animate-gradient: gradient 8s ease infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+
+  @keyframes gradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.9); opacity: 0.7; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
 }
 
 html {
   background: var(--color-navy);
   color: var(--color-cream);
+  
+}
+
+body {
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgb(47 179 107 / 0.18), transparent 60%),
+    radial-gradient(50rem 40rem at -10% 20%, rgb(36 98 171 / 0.22), transparent 60%),
+    var(--color-navy);
+  background-attachment: fixed;
+}
+
+/* Faint engineering grid behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgb(243 240 232 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(243 240 232 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
 }
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+}
+
+@utility glass {
+  background: linear-gradient(160deg, rgb(29 58 82 / 0.55), rgb(19 40 58 / 0.45));
+  border: 1px solid rgb(243 240 232 / 0.09);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+@utility text-gradient {
+  background: linear-gradient(90deg, #2fb36b, #a6d96a, #2fb36b);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-gradient);
+}
+
+@utility energy-gradient {
+  background: linear-gradient(90deg, #1a9850, #66bd63, #a6d96a, #fee08b, #fdae61, #f46d43, #d73027);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
 
 @media print {
-  html, body { background: #fff !important; color: #000 !important; }
+  /* Keep the dark design in the PDF and show every animated block fully. */
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background-attachment: scroll; }
+  body::before { display: none; }
   .no-print { display: none !important; }
+  [style*="opacity"] { opacity: 1 !important; }
+  .glass { backdrop-filter: none !important; }
+  .sticky { position: static !important; }
 }
+

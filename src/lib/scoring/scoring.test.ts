@@ -8,6 +8,7 @@ import {
   gradeFromRatio,
   projectApplies,
   scoreFacility,
+  simulateProjects,
   validateInput,
   type FacilityInput,
 } from "./index";
@@ -154,5 +155,30 @@ describe("roadmap", () => {
     };
     expect(projectApplies(rule, base)).toBe(false);
     expect(projectApplies(rule, { ...base, sector: "sut" })).toBe(true);
+  });
+});
+
+describe("simulateProjects", () => {
+  const sample: FacilityInput = { sector: "seramik", ...SAMPLE_FACILITIES.seramik };
+
+  it("returns the current grade and no savings with nothing selected", () => {
+    const r = scoreFacility(sample);
+    const sim = simulateProjects(sample, new Set());
+    expect(sim.grade).toBe(r.grade);
+    expect(sim.ratio).toBeCloseTo(r.ratio);
+    expect(sim.savedTl).toBe(0);
+  });
+
+  it("matches the full roadmap when every project is selected", () => {
+    const r = scoreFacility(sample);
+    const sim = simulateProjects(sample, new Set(r.roadmap.map((s) => s.project.id)));
+    expect(sim.grade).toBe(r.roadmap.at(-1)!.gradeAfter);
+    expect(sim.savedTl).toBeCloseTo(r.roadmap.reduce((a, s) => a + s.savedTl, 0));
+  });
+
+  it("includes only the selected projects", () => {
+    const sim = simulateProjects(sample, new Set(["basincli-hava-kacak"]));
+    expect(sim.gasSavedSm3).toBe(0);
+    expect(sim.electricitySavedKwh).toBeCloseTo(sample.electricityKwh * 0.05);
   });
 });

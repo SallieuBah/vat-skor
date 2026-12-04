@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { DemoNotice } from "@/components/DemoNotice";
+import { VatLogo } from "@/components/VatLogo";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
@@ -15,12 +16,19 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-navy font-sans text-cream">
+      <body className="flex min-h-full flex-col font-sans text-cream">
         <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <footer className="no-print border-t border-white/10 px-6 py-6 text-center text-sm text-cream/60">
-          <DemoNotice />
-          <p className="mt-2">VAT Skor · VAT Enerji — Verimlilik Artırıcı Teknolojiler</p>
+        <main className="relative z-10 flex-1">{children}</main>
+        <footer className="no-print relative z-10 mt-16 border-t border-white/10 px-6 py-10">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-sm text-cream/60 md:flex-row">
+            <div className="flex items-center gap-4">
+              <VatLogo />
+              <span>
+                <strong className="font-display text-cream">VAT Skor</strong> · Sanayi tesisleri için enerji performans notu
+              </span>
+            </div>
+            <DemoNotice />
+          </div>
         </footer>
       </body>
     </html>

@@ -151,7 +151,7 @@ function overallRatio(
  * Rule-based roadmap. Projects are applied cumulatively in config order;
  * each saving is a fraction of the consumption remaining at that step.
  */
-export function buildRoadmap(input: FacilityInput): RoadmapStep[] {
+export function buildRoadmap(input: FacilityInput, onlyIds?: ReadonlySet<string>): RoadmapStep[] {
   let elec = input.electricityKwh;
   let gas = input.naturalGasSm3;
   const practices = {
@@ -162,6 +162,7 @@ export function buildRoadmap(input: FacilityInput): RoadmapStep[] {
 
   for (const project of PROJECT_RULES) {
     if (!projectApplies(project, input)) continue;
+    if (onlyIds && !onlyIds.has(project.id)) continue;
     const electricitySavedKwh = elec * project.electricitySaving;
     const gasSavedSm3 = gas * project.thermalSaving;
     if (electricitySavedKwh <= 0 && gasSavedSm3 <= 0) continue;
@@ -183,6 +184,34 @@ export function buildRoadmap(input: FacilityInput): RoadmapStep[] {
     });
   }
   return steps;
+}
+
+export interface ProjectSelectionResult {
+  grade: Grade;
+  ratio: number;
+  electricitySavedKwh: number;
+  gasSavedSm3: number;
+  savedTl: number;
+  savedTCo2: number;
+}
+
+/**
+ * Outcome of implementing only the selected roadmap projects (in config order).
+ * With no projects selected, returns the facility's current grade and zero savings.
+ */
+export function simulateProjects(input: FacilityInput, selectedIds: ReadonlySet<string>): ProjectSelectionResult {
+  const steps = buildRoadmap(input, selectedIds);
+  const start = overallRatio(input, input.electricityKwh, input.naturalGasSm3, input);
+  const last = steps.at(-1);
+  const sum = (f: (s: RoadmapStep) => number) => steps.reduce((a, s) => a + f(s), 0);
+  return {
+    grade: last ? last.gradeAfter : gradeFromRatio(start),
+    ratio: last ? last.ratioAfter : start,
+    electricitySavedKwh: sum((s) => s.electricitySavedKwh),
+    gasSavedSm3: sum((s) => s.gasSavedSm3),
+    savedTl: sum((s) => s.savedTl),
+    savedTCo2: sum((s) => s.savedTCo2),
+  };
 }
 
 export function scoreFacility(input: FacilityInput): ScoreResult {

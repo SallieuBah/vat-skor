@@ -1,105 +1,101 @@
+"use client";
+
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
 import { GRADES, type Grade } from "@/config/benchmarks";
+import { GRADE_COLORS, gradeTextColor } from "@/lib/gradeColors";
 
-export const GRADE_COLORS: Record<Grade, string> = {
-  A: "#1a9850",
-  B: "#66bd63",
-  C: "#a6d96a",
-  D: "#fee08b",
-  E: "#fdae61",
-  F: "#f46d43",
-  G: "#d73027",
-};
-
-/** Dark text on the light grade colours, white on the dark ones. */
-export function gradeTextColor(g: Grade): string {
-  return g === "A" || g === "G" || g === "F" ? "#ffffff" : "#0c1a26";
-}
+const ROW_EM = 2.5;
+const GAP_EM = 0.45;
 
 /**
- * Appliance-style A–G energy label. If `highlight` is given, that row gets
- * a marker arrow on the right and the other rows are dimmed.
+ * Appliance-style A–G label. Bars grow in one after another; the marker
+ * glides to the highlighted grade (and follows it when it changes).
+ * `cycle` makes the marker tour the grades G → A on its own (hero use).
  */
-export function EnergyLabel({ highlight, className = "" }: { highlight?: Grade; className?: string }) {
-  const rowH = 44;
-  const gap = 8;
-  const minW = 150;
-  const step = 40;
-  const markerX = minW + step * 6 + 40;
-  const width = markerX + 110;
-  const height = GRADES.length * (rowH + gap) - gap;
+export function EnergyLabel({
+  highlight,
+  cycle = false,
+  className = "",
+}: {
+  highlight?: Grade;
+  cycle?: boolean;
+  className?: string;
+}) {
+  const reduce = useReducedMotion();
+  const [cycled, setCycled] = useState<Grade>("G");
+
+  useEffect(() => {
+    if (!cycle || reduce) return;
+    let i = GRADES.length - 1;
+    const id = setInterval(() => {
+      i = i <= 0 ? GRADES.length - 1 : i - 1;
+      setCycled(GRADES[i]);
+    }, 1100);
+    return () => clearInterval(id);
+  }, [cycle, reduce]);
+
+  const active = cycle ? (reduce ? "A" : cycled) : highlight;
+  const idx = active ? GRADES.indexOf(active) : -1;
 
   return (
-    <svg
-      viewBox={`0 0 ${width} ${height}`}
-      className={className}
+    <div
+      className={`relative select-none ${className}`}
       role="img"
-      aria-label={highlight ? `Enerji notu: ${highlight}` : "A'dan G'ye enerji etiketi"}
+      aria-label={active && !cycle ? `Enerji notu: ${active}` : "A'dan G'ye enerji etiketi"}
+      style={{ height: `${GRADES.length * ROW_EM + (GRADES.length - 1) * GAP_EM}em` }}
     >
       {GRADES.map((g, i) => {
-        const y = i * (rowH + gap);
-        const w = minW + step * i;
-        const dim = highlight && highlight !== g;
+        const dim = active && active !== g;
         return (
-          <g key={g} opacity={dim ? 0.35 : 1}>
-            <polygon
-              points={`0,${y} ${w},${y} ${w + rowH / 2},${y + rowH / 2} ${w},${y + rowH} 0,${y + rowH}`}
-              fill={GRADE_COLORS[g]}
-            />
-            <text
-              x={16}
-              y={y + rowH / 2}
-              dominantBaseline="central"
-              fontSize={28}
-              fontWeight={700}
-              fontFamily="var(--font-space-grotesk), sans-serif"
-              fill={gradeTextColor(g)}
-            >
-              {g}
-            </text>
-          </g>
+          <motion.div
+            key={g}
+            className="absolute left-0 flex items-center pl-[0.6em] font-display font-bold"
+            style={{
+              top: `${i * (ROW_EM + GAP_EM)}em`,
+              height: `${ROW_EM}em`,
+              width: `${38 + i * 7.5}%`,
+              background: GRADE_COLORS[g],
+              color: gradeTextColor(g),
+              clipPath: "polygon(0 0, calc(100% - 1.25em) 0, 100% 50%, calc(100% - 1.25em) 100%, 0 100%)",
+              transformOrigin: "left center",
+              fontSize: "1em",
+            }}
+            initial={reduce ? false : { scaleX: 0, opacity: 0 }}
+            animate={{ scaleX: 1, opacity: dim ? 0.28 : 1 }}
+            transition={{
+              scaleX: { delay: 0.15 + i * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+              opacity: { duration: 0.35 },
+            }}
+          >
+            <span className="text-[1.5em] leading-none">{g}</span>
+          </motion.div>
         );
       })}
-      {highlight && (() => {
-        const i = GRADES.indexOf(highlight);
-        const y = i * (rowH + gap) - 6;
-        const h = rowH + 12;
-        return (
-          <g>
-            <polygon
-              points={`${markerX},${y + h / 2} ${markerX + h / 2},${y} ${width},${y} ${width},${y + h} ${markerX + h / 2},${y + h}`}
-              fill="#f3f0e8"
-            />
-            <text
-              x={markerX + h / 2 + 30}
-              y={y + h / 2}
-              dominantBaseline="central"
-              textAnchor="middle"
-              fontSize={38}
-              fontWeight={700}
-              fontFamily="var(--font-space-grotesk), sans-serif"
-              fill="#0c1a26"
-            >
-              {highlight}
-            </text>
-          </g>
-        );
-      })()}
-    </svg>
-  );
-}
 
-export function GradeBadge({ grade, size = "md" }: { grade: Grade; size?: "sm" | "md" | "xl" }) {
-  const cls = {
-    sm: "h-9 w-9 text-xl rounded-md",
-    md: "h-14 w-14 text-3xl rounded-lg",
-    xl: "h-40 w-40 text-[7rem] rounded-2xl",
-  }[size];
-  return (
-    <span
-      className={`inline-flex shrink-0 items-center justify-center font-display font-bold leading-none ${cls}`}
-      style={{ background: GRADE_COLORS[grade], color: gradeTextColor(grade) }}
-    >
-      {grade}
-    </span>
+      {idx >= 0 && (
+        <motion.div
+          className="absolute right-0 flex items-center"
+          style={{ height: `${ROW_EM + 0.6}em` }}
+          initial={reduce ? false : { opacity: 0, x: 30, top: `${idx * (ROW_EM + GAP_EM) - 0.3}em` }}
+          animate={{ opacity: 1, x: 0, top: `${idx * (ROW_EM + GAP_EM) - 0.3}em` }}
+          transition={{ type: "spring", stiffness: 160, damping: 20, opacity: { delay: 0.8 }, x: { delay: 0.8 } }}
+        >
+          <div
+            className="flex h-full items-center justify-end pr-[0.7em] pl-[1.6em] font-display font-bold text-navy"
+            style={{
+              background: "#f3f0e8",
+              clipPath: "polygon(1.1em 0, 100% 0, 100% 100%, 1.1em 100%, 0 50%)",
+              minWidth: "4.6em",
+              boxShadow: "0 0 30px rgba(243,240,232,.4)",
+            }}
+          >
+            <motion.span key={active} initial={reduce ? false : { scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="text-[2em] leading-none">
+              {active}
+            </motion.span>
+          </div>
+        </motion.div>
+      )}
+    </div>
   );
 }
