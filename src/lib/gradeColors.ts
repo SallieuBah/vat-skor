@@ -24,3 +24,11 @@ export const GRADE_WORDS: Record<Grade, string> = {
   F: "Ciddi iyileştirme potansiyeli",
   G: "Acil iyileştirme gerekli",
 };
+
+/**
+ * Grade colour for TEXT: blended toward the page's foreground so light
+ * grades (C, D, E) stay readable on white in light mode and on navy in dark mode.
+ */
+export function gradeInk(g: Grade): string {
+  return `color-mix(in srgb, ${GRADE_COLORS[g]} 62%, var(--c-fg))`;
+}

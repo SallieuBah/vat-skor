@@ -82,12 +82,13 @@ export function EnergyLabel({
           transition={{ type: "spring", stiffness: 160, damping: 20, opacity: { delay: 0.8 }, x: { delay: 0.8 } }}
         >
           <div
-            className="flex h-full items-center justify-end pr-[0.7em] pl-[1.6em] font-display font-bold text-navy"
+            className="flex h-full items-center justify-end pr-[0.7em] pl-[1.6em] font-display font-bold"
             style={{
-              background: "#f3f0e8",
+              background: "var(--color-cream)",
+              color: "var(--color-navy)",
               clipPath: "polygon(1.1em 0, 100% 0, 100% 100%, 1.1em 100%, 0 50%)",
               minWidth: "4.6em",
-              boxShadow: "0 0 30px rgba(243,240,232,.4)",
+              boxShadow: "0 0 30px color-mix(in srgb, var(--color-cream) 35%, transparent)",
             }}
           >
             <motion.span key={active} initial={reduce ? false : { scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="text-[2em] leading-none">

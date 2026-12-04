@@ -5,7 +5,7 @@ import { useState } from "react";
 import { GRADES, GRADE_THRESHOLDS } from "@/config/benchmarks";
 import { EnergyLabel } from "@/components/EnergyLabel";
 import { gradeFromRatio } from "@/lib/scoring";
-import { GRADE_COLORS, GRADE_WORDS, gradeTextColor } from "@/lib/gradeColors";
+import { GRADE_COLORS, GRADE_WORDS, gradeInk, gradeTextColor } from "@/lib/gradeColors";
 
 const MIN = 50;
 const MAX = 170;
@@ -41,7 +41,7 @@ export function TryItSlider() {
           <div>
             <p className="text-lg text-cream/60">Sektör medyanına göre tüketim</p>
             <p className="font-display text-5xl font-bold tabular-nums">%{pct}</p>
-            <p className="mt-1 text-lg font-semibold" style={{ color }}>
+            <p className="mt-1 text-lg font-semibold" style={{ color: gradeInk(grade) }}>
               {GRADE_WORDS[grade]}
             </p>
           </div>

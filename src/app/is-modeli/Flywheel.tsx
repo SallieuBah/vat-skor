@@ -50,7 +50,7 @@ export function Flywheel() {
         </motion.div>
       )}
       {/* centre */}
-      <div className="absolute top-1/2 left-1/2 flex h-36 w-36 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-gradient-to-br from-vat-blue to-accent text-center shadow-[0_0_60px_-10px_#2fb36b]">
+      <div className="absolute top-1/2 left-1/2 flex h-36 w-36 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-gradient-to-br from-brand-blue to-accent text-center shadow-[0_0_60px_-10px_#2fb36b]">
         <Database className="h-8 w-8 text-white" />
         <span className="mt-1 font-display text-lg leading-tight font-bold text-white">
           VAT etüt
@@ -72,7 +72,7 @@ export function Flywheel() {
           >
             <div
               className={`w-36 rounded-2xl px-3 py-3 text-center text-base leading-tight font-bold transition-colors duration-500 sm:w-40 ${
-                on ? "bg-accent text-navy shadow-[0_0_40px_-5px_#2fb36b]" : "border border-white/15 bg-navy-2 text-cream"
+                on ? "bg-accent text-navy shadow-[0_0_40px_-5px_#2fb36b]" : "border border-cream/15 bg-navy-2 text-cream"
               }`}
             >
               {n}

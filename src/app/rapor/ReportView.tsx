@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
 import {
+  Award,
   ArrowRight,
   Check,
   Download,
@@ -24,7 +25,8 @@ import { EnergyLabel } from "@/components/EnergyLabel";
 import { GradeBadge } from "@/components/GradeBadge";
 import { CountUp, Reveal } from "@/components/motion";
 import { DemoNotice } from "@/components/DemoNotice";
-import { GRADE_COLORS, GRADE_WORDS, gradeTextColor } from "@/lib/gradeColors";
+import { Certificate } from "./Certificate";
+import { GRADE_COLORS, GRADE_WORDS, gradeInk, gradeTextColor } from "@/lib/gradeColors";
 
 const nf = (n: number, d = 0) => new Intl.NumberFormat("tr-TR", { maximumFractionDigits: d, minimumFractionDigits: d }).format(n);
 
@@ -33,6 +35,7 @@ export function ReportView({ input }: { input: FacilityInput }) {
   const allIds = useMemo(() => r.roadmap.map((s) => s.project.id), [r]);
   const [selected, setSelected] = useState<Set<string>>(() => new Set(allIds));
   const [shared, setShared] = useState(false);
+  const [certOpen, setCertOpen] = useState(false);
 
   const sim = useMemo(() => simulateProjects(input, selected), [input, selected]);
   const subsetSteps = useMemo(() => {
@@ -106,7 +109,7 @@ export function ReportView({ input }: { input: FacilityInput }) {
             </motion.div>
           </div>
           <div>
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="text-2xl font-semibold" style={{ color }}>
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="text-2xl font-semibold" style={{ color: gradeInk(r.grade) }}>
               {GRADE_WORDS[r.grade]}
             </motion.p>
             <p className="mt-4 text-lg text-cream/60">Özgül enerji tüketimi (ÖET)</p>
@@ -129,6 +132,30 @@ export function ReportView({ input }: { input: FacilityInput }) {
           <EnergyLabel highlight={r.grade} className="mx-auto w-full max-w-sm text-[14px] sm:text-[16px]" />
         </div>
       </section>
+
+      {/* Certificate teaser */}
+      <Reveal>
+        <button
+          type="button"
+          onClick={() => setCertOpen(true)}
+          className="group no-print relative flex w-full flex-wrap items-center justify-between gap-4 overflow-hidden rounded-[2rem] bg-gradient-to-r from-brand-blue to-accent p-6 text-left text-white shadow-[0_20px_60px_-25px_var(--c-blue)] transition hover:-translate-y-0.5 sm:p-8"
+        >
+          <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
+          <span className="relative flex items-center gap-5">
+            <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15 backdrop-blur">
+              <Award className="h-9 w-9" />
+            </span>
+            <span>
+              <span className="block font-display text-2xl font-bold sm:text-3xl">Tesisinizin enerji kimliği hazır</span>
+              <span className="text-lg text-white/85">Binaların Enerji Kimlik Belgesi gibi; fabrikalar için Tesis Enerji Performans Belgesi.</span>
+            </span>
+          </span>
+          <span className="relative inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3 font-display text-lg font-bold text-[#0f2233]">
+            Belgeyi aç <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+          </span>
+        </button>
+      </Reveal>
+      <Certificate r={r} open={certOpen} onClose={() => setCertOpen(false)} />
 
       {/* KPI tiles */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -226,13 +253,13 @@ export function ReportView({ input }: { input: FacilityInput }) {
           <div className="flex gap-2 text-sm">
             <button
               onClick={() => setSelected(new Set(allIds))}
-              className="rounded-full border border-white/15 px-4 py-2 font-semibold transition hover:bg-white/10"
+              className="rounded-full border border-cream/15 px-4 py-2 font-semibold transition hover:bg-cream/10"
             >
               Tümünü seç
             </button>
             <button
               onClick={() => setSelected(new Set())}
-              className="inline-flex items-center gap-1 rounded-full border border-white/15 px-4 py-2 font-semibold transition hover:bg-white/10"
+              className="inline-flex items-center gap-1 rounded-full border border-cream/15 px-4 py-2 font-semibold transition hover:bg-cream/10"
             >
               <RotateCcw className="h-4 w-4" /> Sıfırla
             </button>
@@ -256,12 +283,12 @@ export function ReportView({ input }: { input: FacilityInput }) {
                   transition={{ delay: i * 0.06 }}
                   whileTap={{ scale: 0.99 }}
                   className={`flex w-full items-start gap-4 rounded-2xl border-2 p-4 text-left transition-colors sm:p-5 ${
-                    on ? "border-accent/70 bg-accent/10" : "border-white/10 bg-white/[0.02] opacity-70 hover:opacity-100"
+                    on ? "border-accent/70 bg-accent/10" : "border-cream/10 bg-cream/[0.02] opacity-70 hover:opacity-100"
                   }`}
                 >
                   <span
                     className={`mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 transition-colors ${
-                      on ? "border-accent bg-accent" : "border-white/30"
+                      on ? "border-accent bg-accent" : "border-cream/30"
                     }`}
                   >
                     {on && <Check className="h-4 w-4 text-navy" strokeWidth={3} />}
@@ -286,11 +313,13 @@ export function ReportView({ input }: { input: FacilityInput }) {
           </div>
 
           {/* Result panel */}
-          <div className="sticky top-24 rounded-3xl border border-white/10 bg-navy/70 p-6 sm:p-8">
+          <div className="sticky top-24 rounded-3xl border border-cream/10 bg-navy/70 p-6 sm:p-8">
             <p className="text-lg text-cream/60">Seçili {selected.size} projeyle</p>
             <div className="mt-4 flex items-center justify-center gap-4">
               <GradeBadge grade={r.grade} size="lg" />
               <ArrowRight className="h-10 w-10 text-cream/40" />
+              <span className="relative">
+              {GRADES.indexOf(sim.grade) < GRADES.indexOf(r.grade) && <Burst key={`b-${sim.grade}`} color={GRADE_COLORS[sim.grade]} />}
               <AnimatePresence mode="popLayout">
                 <motion.div
                   key={sim.grade}
@@ -304,18 +333,19 @@ export function ReportView({ input }: { input: FacilityInput }) {
                   {sim.grade}
                 </motion.div>
               </AnimatePresence>
+              </span>
             </div>
 
             <GradeLadder current={r.grade} target={sim.grade} />
 
             <dl className="mt-6 space-y-4">
-              <div className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-3">
+              <div className="flex items-baseline justify-between gap-3 border-b border-cream/10 pb-3">
                 <dt className="text-cream/65">Yıllık kazanç</dt>
                 <dd className="font-display text-3xl font-bold text-accent">
                   <CountUp value={sim.savedTl} duration={0.6} suffix=" TL" />
                 </dd>
               </div>
-              <div className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-3">
+              <div className="flex items-baseline justify-between gap-3 border-b border-cream/10 pb-3">
                 <dt className="text-cream/65">CO₂ azaltımı</dt>
                 <dd className="font-display text-2xl font-bold">
                   <CountUp value={sim.savedTCo2} duration={0.6} suffix=" t/yıl" />
@@ -376,7 +406,7 @@ export function ReportView({ input }: { input: FacilityInput }) {
 
       {/* Methodology */}
       <Reveal>
-        <section className="rounded-[2rem] border border-white/10 p-6 text-base text-cream/70 sm:p-8">
+        <section className="rounded-[2rem] border border-cream/10 p-6 text-base text-cream/70 sm:p-8">
           <h2 className="mb-4 flex items-center gap-2 text-2xl font-bold text-cream">
             <Info className="h-6 w-6 text-accent" /> Not nasıl hesaplandı?
           </h2>
@@ -470,7 +500,7 @@ function SubCard({
         <p className="text-sm text-cream/50">{unit}</p>
         <div className="mt-4 space-y-2 text-sm">
           <Bar label="Siz" value={value} max={max} color={GRADE_COLORS[grade]} digits={digits} />
-          <Bar label="Medyan" value={median} max={max} color="rgba(243,240,232,.35)" digits={digits} />
+          <Bar label="Medyan" value={median} max={max} color="color-mix(in srgb, var(--color-cream) 35%, transparent)" digits={digits} />
         </div>
       </div>
     </Reveal>
@@ -481,7 +511,7 @@ function Bar({ label, value, max, color, digits }: { label: string; value: numbe
   return (
     <div className="flex items-center gap-2">
       <span className="w-14 shrink-0 text-cream/60">{label}</span>
-      <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/10">
+      <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-cream/10">
         <motion.div
           className="h-full rounded-full"
           style={{ background: color }}
@@ -526,7 +556,7 @@ function SectorBar({ value, p10, median, p90, unit }: { value: number; p10: numb
           transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
         >
           <div className="-translate-x-1/2 text-center">
-            <div className="rounded-xl bg-cream px-4 py-2 font-display text-lg font-bold whitespace-nowrap text-navy shadow-[0_0_30px_rgba(243,240,232,.45)]">
+            <div className="rounded-xl bg-cream px-4 py-2 font-display text-lg font-bold whitespace-nowrap text-navy shadow-xl">
               Siz: {nf(value)} kWh/{unit}
             </div>
             <div className="mx-auto h-0 w-0 border-x-[10px] border-t-[10px] border-x-transparent border-t-cream" />
@@ -561,7 +591,7 @@ function GradeLadder({ current, target }: { current: Grade; target: Grade }) {
 
 function Pill({ Icon, children }: { Icon: typeof Zap; children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.07] px-3 py-1 text-cream/80">
+    <span className="inline-flex items-center gap-1 rounded-full bg-cream/[0.07] px-3 py-1 text-cream/80">
       <Icon className="h-3.5 w-3.5" /> {children}
     </span>
   );
@@ -570,7 +600,7 @@ function Pill({ Icon, children }: { Icon: typeof Zap; children: React.ReactNode 
 function PracticeItem({ ok, label }: { ok: boolean; label: string }) {
   return (
     <li className={`flex items-center gap-2 ${ok ? "text-cream" : "text-cream/45"}`}>
-      <span className={`flex h-5 w-5 items-center justify-center rounded-full ${ok ? "bg-accent" : "bg-white/10"}`}>
+      <span className={`flex h-5 w-5 items-center justify-center rounded-full ${ok ? "bg-accent" : "bg-cream/10"}`}>
         {ok && <Check className="h-3 w-3 text-navy" strokeWidth={3} />}
       </span>
       {label}
@@ -583,5 +613,28 @@ function Method({ children }: { children: React.ReactNode }) {
     <li className="flex gap-2">
       <Check className="mt-1 h-4 w-4 shrink-0 text-accent" /> <span>{children}</span>
     </li>
+  );
+}
+
+/** Little firework of particles around the target grade when it improves. */
+function Burst({ color }: { color: string }) {
+  const n = 14;
+  return (
+    <span className="pointer-events-none absolute top-1/2 left-1/2 z-10" aria-hidden>
+      {Array.from({ length: n }, (_, i) => {
+        const a = (i / n) * Math.PI * 2;
+        const dist = 70 + (i % 3) * 18;
+        return (
+          <motion.span
+            key={i}
+            className="absolute h-2.5 w-2.5 rounded-full"
+            style={{ background: i % 2 ? color : "#fee08b", marginLeft: -5, marginTop: -5 }}
+            initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}
+            animate={{ x: Math.cos(a) * dist, y: Math.sin(a) * dist, scale: 0, opacity: 0 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          />
+        );
+      })}
+    </span>
   );
 }

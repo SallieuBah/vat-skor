@@ -105,7 +105,7 @@ export default function IsModeliPage() {
           <h2 className="mb-10 text-3xl font-bold sm:text-4xl">90 günlük pilot planı</h2>
         </Reveal>
         <div className="relative">
-          <div className="absolute top-6 right-0 left-0 hidden h-1 overflow-hidden rounded-full bg-white/10 md:block">
+          <div className="absolute top-6 right-0 left-0 hidden h-1 overflow-hidden rounded-full bg-cream/10 md:block">
             <GrowBar className="bg-gradient-to-r from-orange via-accent to-grade-a" />
           </div>
           <div className="grid gap-6 md:grid-cols-3">

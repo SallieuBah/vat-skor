@@ -55,7 +55,7 @@ export function FloatingChips() {
           transition={{ delay: 1.2 + i * 0.15, type: "spring", stiffness: 200, damping: 15 }}
         >
           <div
-            className="flex animate-float items-center gap-2 rounded-full border border-white/15 bg-navy/85 px-4 py-2 text-sm font-semibold shadow-xl backdrop-blur"
+            className="flex animate-float items-center gap-2 rounded-full border border-cream/15 bg-navy/85 px-4 py-2 text-sm font-semibold shadow-xl backdrop-blur"
             style={{ animationDelay: `${c.delay}s` }}
           >
             <c.Icon className="h-4 w-4" style={{ color: c.color }} />

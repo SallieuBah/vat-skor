@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Building2, Check, Factory, Globe2, Landmark, Route, Gauge, ClipboardList, X } from "lucide-react";
 import { EnergyLabel } from "@/components/EnergyLabel";
+import { EnergyFlow } from "@/components/EnergyFlow";
+import { TiltCard } from "@/components/TiltCard";
 import { Reveal } from "@/components/motion";
 import { HeroTitle, FloatingChips } from "./home/HeroParts";
 import { TryItSlider } from "./home/TryItSlider";
@@ -21,6 +23,8 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
+      <div className="relative overflow-hidden">
+      <EnergyFlow className="opacity-70" />
       <section className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pt-10 pb-20 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-16 lg:pb-28">
         <div>
           <Reveal>
@@ -46,7 +50,7 @@ export default function Home() {
                 <span className="relative">Tesisini notla</span>
                 <ArrowRight className="relative h-6 w-6 transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link href="#dene" className="rounded-2xl border border-cream/25 px-7 py-4 font-display text-lg font-semibold transition hover:border-cream/60 hover:bg-white/5">
+              <Link href="#dene" className="rounded-2xl border border-cream/25 px-7 py-4 font-display text-lg font-semibold transition hover:border-cream/60 hover:bg-cream/5">
                 Önce dene
               </Link>
             </div>
@@ -54,7 +58,8 @@ export default function Home() {
         </div>
 
         <Reveal delay={0.2} className="relative">
-          <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-accent/25 via-transparent to-vat-blue/30 blur-3xl" />
+          <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-accent/25 via-transparent to-brand-blue/30 blur-3xl" />
+          <TiltCard>
           <div className="glass relative rounded-[2rem] p-7 sm:p-9">
             <div className="mb-5 flex items-baseline justify-between">
               <span className="font-display text-xl font-bold">Enerji Performans Notu</span>
@@ -67,8 +72,10 @@ export default function Home() {
             </div>
             <FloatingChips />
           </div>
+          </TiltCard>
         </Reveal>
       </section>
+      </div>
 
       {/* PROBLEM */}
       <section className="relative py-20">
@@ -80,7 +87,7 @@ export default function Home() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {questions.map((x, i) => (
               <Reveal key={x.who} delay={i * 0.12}>
-                <div className="glass group h-full rounded-3xl p-8 transition duration-300 hover:-translate-y-2 hover:border-white/20">
+                <div className="glass group h-full rounded-3xl p-8 transition duration-300 hover:-translate-y-2 hover:border-cream/20">
                   <div
                     className="flex h-16 w-16 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
                     style={{ background: `${x.color}22`, boxShadow: `0 0 40px -10px ${x.color}` }}
@@ -177,7 +184,7 @@ export default function Home() {
       <section className="px-5 py-16 sm:px-8">
         <Reveal>
           <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-grade-a via-accent to-[#1f7f9a] bg-[length:200%_200%] p-10 text-center shadow-[0_30px_80px_-30px_#2fb36b] animate-gradient sm:p-16">
-            <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
+            <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-cream/10 blur-2xl" />
             <h2 className="relative text-3xl leading-tight font-bold text-white sm:text-5xl">
               Binaların kimliği var.
               <br />

@@ -8,7 +8,7 @@ import { SAMPLE_FACILITIES, SECTOR_IDS, SECTORS, type SectorId } from "@/config/
 import { scoreFacility, validateInput, type FacilityInput } from "@/lib/scoring";
 import { toSearchParams } from "@/lib/reportParams";
 import { EnergyLabel } from "@/components/EnergyLabel";
-import { GRADE_COLORS, GRADE_WORDS, gradeTextColor } from "@/lib/gradeColors";
+import { GRADE_COLORS, GRADE_WORDS, gradeInk, gradeTextColor } from "@/lib/gradeColors";
 
 type Toggle = "hasCompressedAir" | "hasWasteHeatRecovery" | "hasEnergyMonitoring";
 type NumField = "production" | "electricityKwh" | "naturalGasSm3";
@@ -134,7 +134,7 @@ export function FacilityForm() {
   }
 
   const inputCls =
-    "w-full rounded-2xl border border-white/15 bg-navy/70 px-5 pt-3 text-2xl font-semibold tabular-nums text-cream placeholder:text-cream/25 placeholder:font-normal transition focus:border-accent focus:bg-navy focus:outline-none focus:ring-4 focus:ring-accent/25";
+    "w-full rounded-2xl border border-cream/15 bg-navy/70 px-5 pt-3 text-2xl font-semibold tabular-nums text-cream placeholder:text-cream/25 placeholder:font-normal transition focus:border-accent focus:bg-navy focus:outline-none focus:ring-4 focus:ring-accent/25";
 
   const numberFields: { k: NumField; label: string; unit: string; ph: string }[] = [
     { k: "production", label: "Üretim", unit: `${unit}/yıl`, ph: "50.000" },
@@ -164,7 +164,7 @@ export function FacilityForm() {
                     onClick={() => set("sector", id)}
                     aria-pressed={active}
                     className={`relative flex flex-col items-start gap-3 rounded-2xl border-2 p-5 text-left transition-colors ${
-                      active ? "border-accent bg-accent/15 shadow-[0_0_30px_-10px_#2fb36b]" : "border-white/10 bg-white/[0.03] hover:border-white/30"
+                      active ? "border-accent bg-accent/15 shadow-[0_0_30px_-10px_#2fb36b]" : "border-cream/10 bg-cream/[0.03] hover:border-cream/30"
                     }`}
                   >
                     <Icon className={`h-8 w-8 ${active ? "text-accent" : "text-cream/60"}`} />
@@ -215,12 +215,12 @@ export function FacilityForm() {
                     aria-checked={on}
                     onClick={() => set(t.k, !on)}
                     className={`flex flex-col gap-3 rounded-2xl border-2 p-4 text-left transition-all ${
-                      on ? "border-accent bg-accent/15" : "border-white/10 bg-white/[0.03] hover:border-white/30"
+                      on ? "border-accent bg-accent/15" : "border-cream/10 bg-cream/[0.03] hover:border-cream/30"
                     }`}
                   >
                     <div className="flex w-full items-center justify-between">
                       <t.Icon className={`h-7 w-7 ${on ? "text-accent" : "text-cream/55"}`} />
-                      <span className={`relative h-7 w-12 rounded-full transition-colors ${on ? "bg-accent" : "bg-white/15"}`}>
+                      <span className={`relative h-7 w-12 rounded-full transition-colors ${on ? "bg-accent" : "bg-cream/15"}`}>
                         <motion.span
                           className="absolute top-1 h-5 w-5 rounded-full bg-white shadow"
                           animate={{ left: on ? 24 : 4 }}
@@ -307,7 +307,7 @@ export function FacilityForm() {
                     <p className="font-display text-3xl font-bold tabular-nums">
                       {fmtInput(preview.sec)} <span className="text-base text-cream/60">kWh/{unit}</span>
                     </p>
-                    <p className="text-base font-semibold" style={{ color: GRADE_COLORS[preview.grade] }}>
+                    <p className="text-base font-semibold" style={{ color: gradeInk(preview.grade) }}>
                       {GRADE_WORDS[preview.grade]}
                     </p>
                   </div>
@@ -346,7 +346,7 @@ export function FacilityForm() {
               <ul className="mt-6 space-y-3 text-left text-lg">
                 {ANALYSIS_STEPS.map((s, i) => (
                   <li key={s} className={`flex items-center gap-3 transition-opacity ${step > i ? "opacity-100" : "opacity-35"}`}>
-                    <span className={`flex h-7 w-7 items-center justify-center rounded-full ${step > i ? "bg-accent" : "bg-white/10"}`}>
+                    <span className={`flex h-7 w-7 items-center justify-center rounded-full ${step > i ? "bg-accent" : "bg-cream/10"}`}>
                       {step > i ? <Check className="h-4 w-4 text-navy" strokeWidth={3} /> : <Loader2 className="h-4 w-4 animate-spin" />}
                     </span>
                     {s}
@@ -365,7 +365,7 @@ function StepDot({ n, done }: { n: number; done: boolean }) {
   return (
     <span
       className={`flex h-9 w-9 items-center justify-center rounded-full text-base transition-colors ${
-        done ? "bg-accent text-navy" : "border-2 border-white/25 text-cream/70"
+        done ? "bg-accent text-navy" : "border-2 border-cream/25 text-cream/70"
       }`}
     >
       {done ? <Check className="h-5 w-5" strokeWidth={3} /> : n}

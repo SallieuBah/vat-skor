@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { VatLogo } from "./VatLogo";
+import { BrandMark } from "./BrandMark";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { href: "/", label: "Ana sayfa" },
@@ -28,18 +29,16 @@ export function SiteHeader() {
   return (
     <header
       className={`no-print sticky top-0 z-40 transition-all duration-300 ${
-        scrolled ? "border-b border-white/10 bg-navy/80 shadow-xl shadow-black/20 backdrop-blur-xl" : "bg-transparent"
+        scrolled ? "border-b border-cream/10 bg-navy/80 shadow-xl shadow-black/20 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-        <Link href="/" className="group flex items-center gap-3" aria-label="VAT Skor ana sayfa">
-          <VatLogo className="transition-transform group-hover:scale-[1.03]" />
-          <span className="hidden h-8 w-px bg-white/20 sm:block" />
-          <span className="hidden font-display text-2xl font-bold sm:block">
-            <span className="text-gradient">Skor</span>
-          </span>
+        <Link href="/" className="flex items-center" aria-label="VAT Skor ana sayfa">
+          <BrandMark className="hidden sm:inline-flex" />
+          <BrandMark compact className="sm:hidden" />
         </Link>
-        <nav className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 text-sm backdrop-blur sm:text-base">
+        <div className="flex items-center gap-2">
+        <nav className="flex items-center gap-1 rounded-full border border-cream/10 bg-cream/5 p-1 text-sm backdrop-blur sm:text-base">
           {links.map((l) => {
             const active = isActive(l.href);
             return (
@@ -62,6 +61,8 @@ export function SiteHeader() {
             );
           })}
         </nav>
+        <ThemeToggle />
+        </div>
       </div>
     </header>
   );

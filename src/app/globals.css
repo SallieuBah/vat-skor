@@ -1,14 +1,52 @@
 @import "tailwindcss";
 
+/* Theme tokens. Dark is the default (projector); light is opt-in via data-theme. */
+:root {
+  --c-bg: #0c1a26;
+  --c-surface: #13283a;
+  --c-surface-2: #1d3a52;
+  --c-fg: #f3f0e8;
+  --c-accent: #2fb36b;
+  --c-orange: #f28c28;
+  --c-blue: #4f8fdc;
+  --glow-green: rgb(47 179 107 / 0.18);
+  --glow-blue: rgb(36 98 171 / 0.26);
+  --grid-line: rgb(243 240 232 / 0.035);
+  --glass-from: rgb(29 58 82 / 0.55);
+  --glass-to: rgb(19 40 58 / 0.45);
+  --glass-border: rgb(243 240 232 / 0.09);
+  --glass-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.6);
+  --grad-text: linear-gradient(90deg, #2fb36b, #a6d96a, #4f8fdc, #2fb36b);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --c-bg: #eef3f7;
+  --c-surface: #ffffff;
+  --c-surface-2: #e2eaf1;
+  --c-fg: #0f2233;
+  --c-accent: #1b9a57;
+  --c-orange: #cf6a0b;
+  --c-blue: #2462ab;
+  --glow-green: rgb(47 179 107 / 0.16);
+  --glow-blue: rgb(36 98 171 / 0.16);
+  --grid-line: rgb(15 34 51 / 0.05);
+  --glass-from: rgb(255 255 255 / 0.86);
+  --glass-to: rgb(255 255 255 / 0.7);
+  --glass-border: rgb(15 34 51 / 0.08);
+  --glass-shadow: 0 20px 45px -24px rgb(15 34 51 / 0.35);
+  --grad-text: linear-gradient(90deg, #17864a, #2462ab, #1b9a57, #17864a);
+  color-scheme: light;
+}
+
 @theme {
-  --color-navy: #0c1a26;
-  --color-navy-2: #13283a;
-  --color-navy-3: #1d3a52;
-  --color-cream: #f3f0e8;
-  --color-accent: #2fb36b;
-  --color-orange: #f28c28;
-  --color-vat-blue: #2462ab;
-  --color-vat-gray: #666866;
+  --color-navy: var(--c-bg);
+  --color-navy-2: var(--c-surface);
+  --color-navy-3: var(--c-surface-2);
+  --color-cream: var(--c-fg);
+  --color-accent: var(--c-accent);
+  --color-orange: var(--c-orange);
+  --color-brand-blue: var(--c-blue);
   --color-grade-a: #1a9850;
   --color-grade-b: #66bd63;
   --color-grade-c: #a6d96a;
@@ -51,10 +89,11 @@ html {
 
 body {
   background:
-    radial-gradient(60rem 40rem at 85% -10%, rgb(47 179 107 / 0.18), transparent 60%),
-    radial-gradient(50rem 40rem at -10% 20%, rgb(36 98 171 / 0.22), transparent 60%),
+    radial-gradient(60rem 40rem at 85% -10%, var(--glow-green), transparent 60%),
+    radial-gradient(50rem 40rem at -10% 20%, var(--glow-blue), transparent 60%),
     var(--color-navy);
   background-attachment: fixed;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 /* Faint engineering grid behind everything */
@@ -65,8 +104,8 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background-image:
-    linear-gradient(rgb(243 240 232 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(243 240 232 / 0.035) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
 }
@@ -76,16 +115,34 @@ h1, h2, h3 {
   letter-spacing: -0.02em;
 }
 
-@utility glass {
-  background: linear-gradient(160deg, rgb(29 58 82 / 0.55), rgb(19 40 58 / 0.45));
-  border: 1px solid rgb(243 240 232 / 0.09);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.05);
+@layer base {
+  :where(.glass) { position: relative; }
 }
 
+@utility glass {
+  background: linear-gradient(160deg, var(--glass-from), var(--glass-to));
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+/* Cursor spotlight on glass cards (position set by <Spotlight />). */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(28rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--c-accent) 14%, transparent), transparent 60%);
+}
+.glass[data-spot]::after { opacity: 1; }
+
 @utility text-gradient {
-  background: linear-gradient(90deg, #2fb36b, #a6d96a, #2fb36b);
-  background-size: 200% auto;
+  background: var(--grad-text);
+  background-size: 300% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
