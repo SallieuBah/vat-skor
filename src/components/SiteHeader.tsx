@@ -8,9 +8,9 @@ import { BrandMark } from "./BrandMark";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
-  { href: "/", label: "Ana sayfa" },
-  { href: "/degerlendir", label: "Tesisini notla" },
-  { href: "/is-modeli", label: "İş modeli" },
+  { href: "/", label: "Ana sayfa", short: "Ana sayfa" },
+  { href: "/degerlendir", label: "Tesisini notla", short: "Notla" },
+  { href: "/is-modeli", label: "İş modeli", short: "İş modeli" },
 ];
 
 export function SiteHeader() {
@@ -32,9 +32,9 @@ export function SiteHeader() {
         scrolled ? "border-b border-cream/10 bg-navy/80 shadow-xl shadow-black/20 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-8">
         <Link href="/" className="flex items-center" aria-label="VAT Skor ana sayfa">
-          <BrandMark wordmarkClassName="hidden sm:inline" />
+          <BrandMark />
         </Link>
         <div className="flex items-center gap-2">
         <nav className="flex items-center gap-1 rounded-full border border-cream/10 bg-cream/5 p-1 text-sm backdrop-blur sm:text-base">
@@ -44,7 +44,7 @@ export function SiteHeader() {
               <Link
                 key={l.href}
                 href={l.href}
-                className={`relative rounded-full px-3 py-1.5 whitespace-nowrap transition-colors sm:px-4 ${
+                className={`relative rounded-full px-2.5 py-1.5 whitespace-nowrap transition-colors sm:px-4 ${
                   active ? "text-navy" : "text-cream/75 hover:text-cream"
                 } ${l.href === "/" ? "hidden md:block" : ""}`}
               >
@@ -55,7 +55,10 @@ export function SiteHeader() {
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
-                <span className="relative font-semibold">{l.label}</span>
+                <span className="relative font-semibold">
+                  <span className="sm:hidden">{l.short}</span>
+                  <span className="hidden sm:inline">{l.label}</span>
+                </span>
               </Link>
             );
           })}

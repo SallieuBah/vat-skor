@@ -70,7 +70,7 @@ export function ThemeToggle() {
       onClick={() => setTheme(next)}
       aria-label={next === "light" ? "Açık temaya geç" : "Koyu temaya geç"}
       title={next === "light" ? "Açık tema" : "Koyu tema"}
-      className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-cream/10 bg-cream/5 backdrop-blur transition hover:bg-cream/10"
+      className="relative flex h-9 w-9 shrink-0 sm:h-11 sm:w-11 items-center justify-center overflow-hidden rounded-full border border-cream/10 bg-cream/5 backdrop-blur transition hover:bg-cream/10"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

@@ -17,8 +17,8 @@ export function BrandMark({
 }) {
   const bars = GRADES.slice(0, 5);
   return (
-    <span className={`group inline-flex items-center gap-3 ${className}`}>
-      <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-blue to-[#0b2f57] shadow-lg shadow-brand-blue/30">
+    <span className={`group inline-flex items-center gap-2 sm:gap-3 ${className}`}>
+      <span className="relative flex h-9 w-9 shrink-0 sm:h-11 sm:w-11 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-blue to-[#0b2f57] shadow-lg shadow-brand-blue/30">
         <span className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,.35),transparent_55%)]" />
         <span className="relative flex flex-col gap-[2px]">
           {bars.map((g, i) => (
@@ -31,7 +31,7 @@ export function BrandMark({
         </span>
       </span>
       {!compact && (
-        <span className={`font-display text-2xl leading-none font-bold tracking-tight whitespace-nowrap ${wordmarkClassName}`}>
+        <span className={`font-display text-xl leading-none sm:text-2xl font-bold tracking-tight whitespace-nowrap ${wordmarkClassName}`}>
           <span className="text-brand-blue">VAT</span> <span className="text-gradient">Skor</span>
         </span>
       )}
