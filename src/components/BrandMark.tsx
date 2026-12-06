@@ -5,7 +5,16 @@ import { GRADE_COLORS } from "@/lib/gradeColors";
  * VAT Skor brand: a miniature A–G energy label as the mark, rising like a
  * staircase, with the wordmark beside it. Bars stretch on hover.
  */
-export function BrandMark({ compact = false, className = "" }: { compact?: boolean; className?: string }) {
+export function BrandMark({
+  compact = false,
+  className = "",
+  wordmarkClassName = "",
+}: {
+  compact?: boolean;
+  className?: string;
+  /** Extra classes for the "VAT Skor" text, e.g. to hide it on phones. */
+  wordmarkClassName?: string;
+}) {
   const bars = GRADES.slice(0, 5);
   return (
     <span className={`group inline-flex items-center gap-3 ${className}`}>
@@ -22,7 +31,7 @@ export function BrandMark({ compact = false, className = "" }: { compact?: boole
         </span>
       </span>
       {!compact && (
-        <span className="font-display text-2xl leading-none font-bold tracking-tight">
+        <span className={`font-display text-2xl leading-none font-bold tracking-tight whitespace-nowrap ${wordmarkClassName}`}>
           <span className="text-brand-blue">VAT</span> <span className="text-gradient">Skor</span>
         </span>
       )}

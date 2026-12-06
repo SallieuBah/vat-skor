@@ -34,8 +34,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <Link href="/" className="flex items-center" aria-label="VAT Skor ana sayfa">
-          <BrandMark className="hidden sm:inline-flex" />
-          <BrandMark compact className="sm:hidden" />
+          <BrandMark wordmarkClassName="hidden sm:inline" />
         </Link>
         <div className="flex items-center gap-2">
         <nav className="flex items-center gap-1 rounded-full border border-cream/10 bg-cream/5 p-1 text-sm backdrop-blur sm:text-base">
