@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PhoneTry } from "./home/PhoneTry";
 import { ArrowRight, Building2, Check, Factory, Globe2, Landmark, Route, Gauge, ClipboardList, X } from "lucide-react";
 import { EnergyLabel } from "@/components/EnergyLabel";
 import { EnergyFlow } from "@/components/EnergyFlow";
@@ -177,6 +178,15 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* TRY ON PHONE */}
+      <section className="px-5 py-16 sm:px-8">
+        <div className="mx-auto max-w-7xl">
+          <Reveal>
+            <PhoneTry />
+          </Reveal>
         </div>
       </section>
 

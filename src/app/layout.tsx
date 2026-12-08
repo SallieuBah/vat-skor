@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { DemoNotice } from "@/components/DemoNotice";
@@ -6,6 +6,7 @@ import { BrandMark } from "@/components/BrandMark";
 import { Spotlight } from "@/components/Spotlight";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { ThemeSync } from "@/components/ThemeToggle";
+import { PwaRegister } from "@/components/Pwa";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
@@ -14,6 +15,15 @@ const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: 
 export const metadata: Metadata = {
   title: "VAT Skor — Sanayi tesisleri için enerji performans notu",
   description: "Tesisinizi sektördeki benzerleriyle kıyaslayın, A'dan G'ye enerji notunuzu ve A'ya giden yol haritanızı görün.",
+  applicationName: "VAT Skor",
+  appleWebApp: { capable: true, title: "VAT Skor", statusBarStyle: "black-translucent" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0c1a26" },
+    { media: "(prefers-color-scheme: light)", color: "#eef3f7" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -26,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <Spotlight />
         <ThemeSync />
+        <PwaRegister />
         <main className="relative z-10 flex-1">{children}</main>
         <footer className="no-print relative z-10 mt-16 border-t border-cream/10 px-6 py-10">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-sm text-cream/60 md:flex-row">

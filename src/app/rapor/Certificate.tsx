@@ -6,6 +6,8 @@ import { useEffect } from "react";
 import { GRADES } from "@/config/benchmarks";
 import type { ScoreResult } from "@/lib/scoring";
 import { GRADE_COLORS, gradeTextColor } from "@/lib/gradeColors";
+import { toSearchParams } from "@/lib/reportParams";
+import { QrCode } from "@/components/QrCode";
 
 const nf = (n: number, d = 0) => new Intl.NumberFormat("tr-TR", { maximumFractionDigits: d, minimumFractionDigits: d }).format(n);
 const df = new Intl.DateTimeFormat("tr-TR", { day: "2-digit", month: "long", year: "numeric" });
@@ -128,10 +130,14 @@ export function Certificate({ r, open, onClose }: { r: ScoreResult; open: boolea
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#0f2233]/10 pt-6">
-                  <p className="max-w-md text-xs text-[#0f2233]/55">
-                    Not, ÖET&apos;in sektör medyanına oranından verilir. Bu belge örnek (demo) verilerle üretilmiştir ve resmî bir belge
-                    değildir.
-                  </p>
+                  <div className="flex items-center gap-4">
+                    <QrCode value={`/rapor?${toSearchParams(r.input)}`} className="w-20 shrink-0" dark="#0f2233" light="#fbfaf6" label="Raporun QR kodu" />
+                    <p className="max-w-sm text-xs text-[#0f2233]/55">
+                      <span className="block font-semibold text-[#0f2233]/75">Doğrulama: kodu okutun, rapor açılsın.</span>
+                      Not, ÖET&apos;in sektör medyanına oranından verilir. Bu belge örnek (demo) verilerle üretilmiştir ve resmî bir belge
+                      değildir.
+                    </p>
+                  </div>
                   <button
                     onClick={() => window.print()}
                     className="no-print inline-flex items-center gap-2 rounded-xl bg-[#0f2233] px-4 py-2 text-sm font-bold text-white"

@@ -212,3 +212,6 @@ h1, h2, h3 {
   box-shadow: 0 0 0 12px color-mix(in srgb, var(--c-accent) 12%, transparent);
   transition: outline-color 0.3s ease, box-shadow 0.3s ease;
 }
+
+@keyframes scan { 0%, 100% { top: 4%; } 50% { top: 94%; } }
+.animate-scan { animation: scan 2.8s ease-in-out infinite; }
