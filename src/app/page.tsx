@@ -26,7 +26,7 @@ export default function Home() {
       {/* HERO */}
       <div className="relative overflow-hidden">
       <EnergyFlow className="opacity-70" />
-      <section className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pt-10 pb-20 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-16 lg:pb-28">
+      <section data-demo="hero" className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pt-10 pb-20 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-16 lg:pb-28">
         <div>
           <Reveal>
             <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-sm font-semibold tracking-wide text-accent">
@@ -79,7 +79,7 @@ export default function Home() {
       </div>
 
       {/* PROBLEM */}
-      <section className="relative py-20">
+      <section data-demo="problem" className="relative py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <p className="font-display text-lg font-semibold tracking-widest text-orange uppercase">Sorun</p>

@@ -102,7 +102,7 @@ export function ReportView({ input }: { input: FacilityInput }) {
       </div>
 
       {/* Grade hero */}
-      <section className="glass relative overflow-hidden rounded-[2rem] p-6 sm:p-10">
+      <section data-demo="grade" className="glass relative overflow-hidden rounded-[2rem] p-6 sm:p-10">
         <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full blur-3xl" style={{ background: `${color}33` }} />
         <div className="relative grid items-center gap-10 lg:grid-cols-[auto_1fr_minmax(0,0.9fr)]">
           <div className="relative mx-auto">

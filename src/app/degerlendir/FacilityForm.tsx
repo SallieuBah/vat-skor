@@ -7,6 +7,7 @@ import { Activity, ArrowRight, Car, Check, Layers, Loader2, Milk, Recycle, Spark
 import { SAMPLE_FACILITIES, SECTOR_IDS, SECTORS, type SectorId } from "@/config/benchmarks";
 import { scoreFacility, validateInput, type FacilityInput } from "@/lib/scoring";
 import { toSearchParams } from "@/lib/reportParams";
+import { emitDemo, useDemoAction } from "@/lib/demoBus";
 import { EnergyLabel } from "@/components/EnergyLabel";
 import { GRADE_COLORS, GRADE_WORDS, gradeInk, gradeTextColor } from "@/lib/gradeColors";
 
@@ -85,8 +86,20 @@ export function FacilityForm() {
 
   useEffect(() => () => fillAnim.current?.stop(), []);
 
-  function fillSample() {
-    const sector = form.sector || "seramik";
+  // Presentation mode drives the form: fill the sample, then submit it.
+  useDemoAction((a) => {
+    if (a.type === "fill-sample") fillSample(a.sector);
+    else if (a.type === "submit") {
+      // Arriving here by stepping back: fill first, then submit.
+      if (!input) {
+        fillSample("seramik");
+        setTimeout(() => emitDemo({ type: "submit" }), 1100);
+      } else submit();
+    }
+  });
+
+  function fillSample(forSector?: SectorId) {
+    const sector = forSector ?? (form.sector || "seramik");
     const s = SAMPLE_FACILITIES[sector];
     setErrors([]);
     setForm((f) => ({
@@ -110,8 +123,8 @@ export function FacilityForm() {
     });
   }
 
-  function submit(e: React.FormEvent) {
-    e.preventDefault();
+  function submit(e?: React.FormEvent) {
+    e?.preventDefault();
     if (!input) {
       setErrors(["Önce bir sektör seçin."]);
       return;
@@ -145,7 +158,7 @@ export function FacilityForm() {
   return (
     <>
       <div className="grid items-start gap-8 lg:grid-cols-[1.5fr_1fr]">
-        <form onSubmit={submit} noValidate className="glass space-y-10 rounded-[2rem] p-6 sm:p-10">
+        <form data-demo="form" onSubmit={submit} noValidate className="glass space-y-10 rounded-[2rem] p-6 sm:p-10">
           {/* Sector */}
           <fieldset>
             <legend className="mb-4 flex items-center gap-3 font-display text-2xl font-bold">
@@ -265,7 +278,7 @@ export function FacilityForm() {
             </button>
             <button
               type="button"
-              onClick={fillSample}
+              onClick={() => fillSample()}
               className="inline-flex items-center gap-2 rounded-2xl border-2 border-orange/60 px-6 py-4 font-display text-lg font-semibold text-orange transition hover:bg-orange/10"
             >
               <Wand2 className="h-5 w-5" /> Örnek tesisle doldur

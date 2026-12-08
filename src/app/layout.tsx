@@ -7,6 +7,7 @@ import { Spotlight } from "@/components/Spotlight";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { ThemeSync } from "@/components/ThemeToggle";
 import { PwaRegister } from "@/components/Pwa";
+import { Presentation, PresentationButton } from "@/components/Presentation";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Spotlight />
         <ThemeSync />
         <PwaRegister />
+        <Presentation />
         <main className="relative z-10 flex-1">{children}</main>
         <footer className="no-print relative z-10 mt-16 border-t border-cream/10 px-6 py-10">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-sm text-cream/60 md:flex-row">
@@ -44,7 +46,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <BrandMark />
               <span>Sanayi tesisleri için enerji performans notu</span>
             </div>
-            <DemoNotice />
+            <div className="flex flex-col items-center gap-3 md:flex-row">
+              <PresentationButton />
+              <DemoNotice />
+            </div>
           </div>
         </footer>
       </body>

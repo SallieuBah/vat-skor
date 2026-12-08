@@ -51,7 +51,7 @@ export default function IsModeliPage() {
         </header>
       </Reveal>
 
-      <section>
+      <section data-demo="channels">
         <Reveal>
           <h2 className="mb-8 text-3xl font-bold sm:text-4xl">Dört gelir kanalı</h2>
         </Reveal>
@@ -85,7 +85,7 @@ export default function IsModeliPage() {
         </div>
       </section>
 
-      <section className="glass grid items-center gap-12 overflow-hidden rounded-[2rem] p-8 sm:p-12 lg:grid-cols-2">
+      <section data-demo="flywheel" className="glass grid items-center gap-12 overflow-hidden rounded-[2rem] p-8 sm:p-12 lg:grid-cols-2">
         <Reveal>
           <p className="font-display text-lg font-semibold tracking-widest text-accent uppercase">Rekabet avantajı</p>
           <h2 className="mt-2 text-4xl font-bold">Veri çarkı</h2>
@@ -100,7 +100,7 @@ export default function IsModeliPage() {
         <Flywheel />
       </section>
 
-      <section>
+      <section data-demo="pilot">
         <Reveal>
           <h2 className="mb-10 text-3xl font-bold sm:text-4xl">90 günlük pilot planı</h2>
         </Reveal>

@@ -1,7 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, animate, motion } from "motion/react";
 import { useState } from "react";
+import { useDemoAction } from "@/lib/demoBus";
 import { GRADES, GRADE_THRESHOLDS } from "@/config/benchmarks";
 import { EnergyLabel } from "@/components/EnergyLabel";
 import { gradeFromRatio } from "@/lib/scoring";
@@ -12,6 +13,11 @@ const MAX = 170;
 
 export function TryItSlider() {
   const [pct, setPct] = useState(112);
+
+  // Presentation mode: sweep the slider so the grade changes on its own.
+  useDemoAction((a) => {
+    if (a.type === "slider") animate(a.from, a.to, { duration: 3.2, ease: "easeInOut", onUpdate: (v) => setPct(Math.round(v)) });
+  });
   const ratio = pct / 100;
   const grade = gradeFromRatio(ratio);
   const color = GRADE_COLORS[grade];
@@ -22,7 +28,7 @@ export function TryItSlider() {
   const pos = (v: number) => ((Math.min(Math.max(v, MIN), MAX) - MIN) / (MAX - MIN)) * 100;
 
   return (
-    <div className="glass mt-10 grid items-center gap-10 rounded-[2rem] p-6 sm:p-10 lg:grid-cols-[1.3fr_1fr]">
+    <div data-demo="tryit" className="glass mt-10 grid items-center gap-10 rounded-[2rem] p-6 sm:p-10 lg:grid-cols-[1.3fr_1fr]">
       <div>
         <div className="flex items-center gap-6">
           <AnimatePresence mode="popLayout">
