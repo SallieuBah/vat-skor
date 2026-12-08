@@ -26,6 +26,8 @@ import { GradeBadge } from "@/components/GradeBadge";
 import { CountUp, Reveal } from "@/components/motion";
 import { DemoNotice } from "@/components/DemoNotice";
 import { Certificate } from "./Certificate";
+import { FactoryTwin } from "./FactoryTwin";
+import { useDemoAction } from "@/lib/demoBus";
 import { GRADE_COLORS, GRADE_WORDS, gradeInk, gradeTextColor } from "@/lib/gradeColors";
 
 const nf = (n: number, d = 0) => new Intl.NumberFormat("tr-TR", { maximumFractionDigits: d, minimumFractionDigits: d }).format(n);
@@ -49,6 +51,19 @@ export function ReportView({ input }: { input: FacilityInput }) {
     return map;
   }, [input, allIds]);
   const fullPotential = useMemo(() => simulateProjects(input, new Set(allIds)), [input, allIds]);
+  const projectTl = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const id of allIds) map.set(id, (selected.has(id) ? subsetSteps.get(id) : standalone.get(id))?.savedTl ?? 0);
+    return map;
+  }, [allIds, selected, subsetSteps, standalone]);
+
+  useDemoAction((a) => {
+    if (a.type === "roadmap-reset") setSelected(new Set());
+    else if (a.type === "roadmap-all") setSelected(new Set(allIds));
+    else if (a.type === "roadmap-add") setSelected((prev) => new Set(prev).add(a.id));
+    else if (a.type === "cert-open") setCertOpen(true);
+    else if (a.type === "cert-close") setCertOpen(false);
+  });
 
   const unit = r.sector.unit;
   const above = r.percentVsMedian >= 0;
@@ -240,8 +255,20 @@ export function ReportView({ input }: { input: FacilityInput }) {
         </div>
       </section>
 
-      {/* Interactive roadmap */}
+      {/* Live factory */}
       <section className="glass rounded-[2rem] p-6 sm:p-10">
+        <p className="font-display text-lg font-semibold tracking-widest text-accent uppercase">Canlı fabrika</p>
+        <h2 className="mt-1 text-4xl font-bold">Enerjiniz nereye gidiyor?</h2>
+        <p className="mt-2 max-w-2xl text-lg text-cream/65">
+          Tesisin bölgelerine dokunun: turuncu işaretler kayıp noktalarını, yeşil işaretler devreye alınan projeleri gösterir.
+        </p>
+        <div className="mt-8">
+          <FactoryTwin r={r} input={input} selected={selected} onToggle={toggle} projectTl={projectTl} />
+        </div>
+      </section>
+
+      {/* Interactive roadmap */}
+      <section data-demo="roadmap" className="glass rounded-[2rem] p-6 sm:p-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-display text-lg font-semibold tracking-widest text-accent uppercase">Yol haritası</p>

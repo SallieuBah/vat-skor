@@ -147,6 +147,7 @@ describe("roadmap", () => {
   it("matches project conditions on sector", () => {
     const rule = {
       id: "x",
+      zone: "motors" as const,
       title: "",
       description: "",
       when: { sectors: ["sut" as const] },

@@ -108,8 +108,12 @@ export type ProjectCondition = {
   requires?: Partial<Record<"hasCompressedAir" | "hasWasteHeatRecovery" | "hasEnergyMonitoring", boolean>>;
 };
 
+/** Part of the factory illustration a project acts on (report "canlı fabrika" view). */
+export type FactoryZone = "heat" | "air" | "monitor" | "motors" | "boiler" | "lights";
+
 export interface ProjectRule {
   id: string;
+  zone: FactoryZone;
   title: string;
   description: string;
   when: ProjectCondition;
@@ -127,6 +131,7 @@ export interface ProjectRule {
 export const PROJECT_RULES: ProjectRule[] = [
   {
     id: "firin-atik-isi",
+    zone: "heat",
     title: "Fırın atık ısı geri kazanımı",
     description: "Fırın baca gazı ve soğutma havasındaki ısıyı kurutuculara geri kazandırma.",
     when: { sectors: ["seramik"], requires: { hasWasteHeatRecovery: false } },
@@ -136,6 +141,7 @@ export const PROJECT_RULES: ProjectRule[] = [
   },
   {
     id: "proses-atik-isi",
+    zone: "heat",
     title: "Proses atık ısı geri kazanımı",
     description: "Pastörizasyon, CIP ve soğutma gruplarından ısı geri kazanımı.",
     when: { sectors: ["sut"], requires: { hasWasteHeatRecovery: false } },
@@ -145,6 +151,7 @@ export const PROJECT_RULES: ProjectRule[] = [
   },
   {
     id: "atik-isi",
+    zone: "heat",
     title: "Atık ısı geri kazanımı",
     description: "Kompresör, fırın ve proses atık ısısını sıcak su / ısıtmada kullanma.",
     when: { excludeSectors: ["seramik", "sut"], requires: { hasWasteHeatRecovery: false } },
@@ -154,6 +161,7 @@ export const PROJECT_RULES: ProjectRule[] = [
   },
   {
     id: "basincli-hava-kacak",
+    zone: "air",
     title: "Basınçlı hava kaçak taraması",
     description: "Ultrasonik kaçak tespiti ve onarımı, basınç seviyesinin optimizasyonu.",
     when: { requires: { hasCompressedAir: true } },
@@ -162,6 +170,7 @@ export const PROJECT_RULES: ProjectRule[] = [
   },
   {
     id: "enerji-izleme",
+    zone: "monitor",
     title: "Enerji izleme sistemi",
     description: "Sayaç altyapısı ve anlık izleme ile tüketim sapmalarının yakalanması.",
     when: { requires: { hasEnergyMonitoring: false } },
@@ -171,6 +180,7 @@ export const PROJECT_RULES: ProjectRule[] = [
   },
   {
     id: "motor-vsd",
+    zone: "motors",
     title: "Yüksek verimli motor ve hız kontrolü",
     description: "IE3/IE4 motor dönüşümü, pompa ve fanlarda frekans invertörü (VSD).",
     when: {},
@@ -179,6 +189,7 @@ export const PROJECT_RULES: ProjectRule[] = [
   },
   {
     id: "kazan-yalitim",
+    zone: "boiler",
     title: "Kazan verimliliği ve yalıtım",
     description: "Brülör ayarı, baca gazı analizi, vana ve hat yalıtımı.",
     when: {},
@@ -187,6 +198,7 @@ export const PROJECT_RULES: ProjectRule[] = [
   },
   {
     id: "led",
+    zone: "lights",
     title: "LED aydınlatma dönüşümü",
     description: "Üretim ve depo alanlarında LED ve gün ışığı kontrolü.",
     when: {},
