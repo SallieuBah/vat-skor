@@ -106,9 +106,29 @@ const STEPS: Step[] = [
   },
   {
     url: REPORT_URL,
+    focus: "invest",
+    title: "Kendini ne zaman öder?",
+    text: "Tahmini yatırım, geri ödeme süresi ve 5 yıllık nakit akışı. Fabrika patronunun ilk sorusu.",
+  },
+  {
+    url: REPORT_URL,
+    focus: "carbon",
+    title: "İhracatçı için karbonun bedeli",
+    text: "AB'ye ihracat payına göre karbon yükü ve projelerin bunu ne kadar azalttığı.",
+    cues: [{ at: 1200, action: { type: "carbon-share", share: 70 } }],
+  },
+  {
+    url: REPORT_URL,
     title: "Tesis Enerji Performans Belgesi",
     text: "Bankaya ve alıcıya gösterilebilecek tek sayfa. QR ile rapor doğrulanır.",
     cues: [{ at: 400, action: { type: "cert-open" } }],
+  },
+  {
+    url: "/banka",
+    focus: "bank",
+    title: "Bankanın ekranı",
+    text: "Her başvuru aynı ölçüyle: bugünkü not, hedef not, kredi ihtiyacı ve karbon azaltımı.",
+    cues: [{ at: 2500, action: { type: "bank-filter", filter: "eligible" } }],
   },
   {
     url: "/is-modeli",

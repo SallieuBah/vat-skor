@@ -27,6 +27,8 @@ import { CountUp, Reveal } from "@/components/motion";
 import { DemoNotice } from "@/components/DemoNotice";
 import { Certificate } from "./Certificate";
 import { FactoryTwin } from "./FactoryTwin";
+import { InvestmentPanel } from "./InvestmentPanel";
+import { CarbonPanel } from "./CarbonPanel";
 import { useDemoAction } from "@/lib/demoBus";
 import { GRADE_COLORS, GRADE_WORDS, gradeInk, gradeTextColor } from "@/lib/gradeColors";
 
@@ -392,6 +394,24 @@ export function ReportView({ input }: { input: FacilityInput }) {
             )}
           </div>
         </div>
+      </section>
+
+      {/* Investment & payback */}
+      <section data-demo="invest" className="glass rounded-[2rem] p-6 sm:p-10">
+        <p className="font-display text-lg font-semibold tracking-widest text-accent uppercase">Yatırım ve geri ödeme</p>
+        <h2 className="mt-1 text-4xl font-bold">Kendini ne zaman öder?</h2>
+        <p className="mt-2 mb-8 max-w-2xl text-lg text-cream/65">Yol haritasında seçili projeler için tahmini yatırım, geri ödeme süresi ve 5 yıllık nakit akışı.</p>
+        <InvestmentPanel steps={[...subsetSteps.values()]} />
+      </section>
+
+      {/* Carbon price */}
+      <section data-demo="carbon" className="glass rounded-[2rem] p-6 sm:p-10">
+        <p className="font-display text-lg font-semibold tracking-widest text-accent uppercase">İhracat ve karbon</p>
+        <h2 className="mt-1 text-4xl font-bold">AB&apos;ye satarken karbonun bedeli</h2>
+        <p className="mt-2 mb-8 max-w-2xl text-lg text-cream/65">
+          AB Sınırda Karbon Düzenlemesi (SKDM / CBAM) ve alıcı talepleri: ihracat payınıza göre karbon yükünüz ve projelerin bunu ne kadar azalttığı.
+        </p>
+        <CarbonPanel r={r} savedTCo2={sim.savedTCo2} />
       </section>
 
       {/* Actions */}

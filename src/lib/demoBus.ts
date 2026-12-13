@@ -13,7 +13,9 @@ export type DemoAction =
   | { type: "roadmap-all" }
   | { type: "factory-zone"; zone: string }
   | { type: "cert-open" }
-  | { type: "cert-close" };
+  | { type: "cert-close" }
+  | { type: "carbon-share"; share: number }
+  | { type: "bank-filter"; filter: "all" | "eligible" | "review" };
 
 const EVENT = "vat-demo";
 

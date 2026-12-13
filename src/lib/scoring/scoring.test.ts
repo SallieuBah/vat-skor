@@ -153,6 +153,7 @@ describe("roadmap", () => {
       when: { sectors: ["sut" as const] },
       electricitySaving: 0.1,
       thermalSaving: 0,
+      paybackYears: 1,
     };
     expect(projectApplies(rule, base)).toBe(false);
     expect(projectApplies(rule, { ...base, sector: "sut" })).toBe(true);

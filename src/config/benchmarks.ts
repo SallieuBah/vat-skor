@@ -122,6 +122,12 @@ export interface ProjectRule {
   thermalSaving: number;
   /** If implementing the project adds a good practice (gives the practice bonus). */
   addsPractice?: keyof typeof PRACTICE_BONUS;
+  /**
+   * PLACEHOLDER typical simple payback, years. The demo estimates the
+   * investment as (annual TL saving × payback years). Replace with real
+   * investment ranges from VAT project records.
+   */
+  paybackYears: number;
 }
 
 /**
@@ -138,6 +144,7 @@ export const PROJECT_RULES: ProjectRule[] = [
     electricitySaving: 0,
     thermalSaving: 0.12,
     addsPractice: "wasteHeatRecovery",
+    paybackYears: 2.5,
   },
   {
     id: "proses-atik-isi",
@@ -148,6 +155,7 @@ export const PROJECT_RULES: ProjectRule[] = [
     electricitySaving: 0,
     thermalSaving: 0.1,
     addsPractice: "wasteHeatRecovery",
+    paybackYears: 2.0,
   },
   {
     id: "atik-isi",
@@ -158,6 +166,7 @@ export const PROJECT_RULES: ProjectRule[] = [
     electricitySaving: 0,
     thermalSaving: 0.08,
     addsPractice: "wasteHeatRecovery",
+    paybackYears: 2.5,
   },
   {
     id: "basincli-hava-kacak",
@@ -167,6 +176,7 @@ export const PROJECT_RULES: ProjectRule[] = [
     when: { requires: { hasCompressedAir: true } },
     electricitySaving: 0.05,
     thermalSaving: 0,
+    paybackYears: 0.5,
   },
   {
     id: "enerji-izleme",
@@ -177,6 +187,7 @@ export const PROJECT_RULES: ProjectRule[] = [
     electricitySaving: 0.03,
     thermalSaving: 0.03,
     addsPractice: "energyMonitoring",
+    paybackYears: 1.5,
   },
   {
     id: "motor-vsd",
@@ -186,6 +197,7 @@ export const PROJECT_RULES: ProjectRule[] = [
     when: {},
     electricitySaving: 0.06,
     thermalSaving: 0,
+    paybackYears: 2.0,
   },
   {
     id: "kazan-yalitim",
@@ -195,6 +207,7 @@ export const PROJECT_RULES: ProjectRule[] = [
     when: {},
     electricitySaving: 0,
     thermalSaving: 0.05,
+    paybackYears: 1.0,
   },
   {
     id: "led",
@@ -204,6 +217,7 @@ export const PROJECT_RULES: ProjectRule[] = [
     when: {},
     electricitySaving: 0.02,
     thermalSaving: 0,
+    paybackYears: 2.5,
   },
 ];
 
@@ -244,6 +258,71 @@ export const SAMPLE_FACILITIES: Record<
     hasEnergyMonitoring: true,
   },
 };
+
+/* ── Investment view ─────────────────────────────────────────────────── */
+
+/** Horizon of the cumulative cash-flow chart in the report, years. */
+export const CASHFLOW_YEARS = 5;
+
+/* ── Carbon price scenario (EU CBAM / EU ETS) ────────────────────────── */
+
+export const CARBON = {
+  /** PLACEHOLDER EU carbon price assumption, € per tCO₂. Check the current EU ETS price. */
+  euroPerTCo2: 75,
+  /** PLACEHOLDER exchange rate, TL per €. */
+  tlPerEuro: 50,
+  /** PLACEHOLDER default share of production exported to the EU (0–1). */
+  defaultEuExportShare: 0.4,
+} as const;
+
+export type CbamCoverage = "kapsamda" | "kısmen" | "kapsam dışı";
+
+/**
+ * Simplified CBAM scope note per demo sector. PLACEHOLDER wording: the
+ * project owner must confirm against the current regulation before use.
+ */
+export const CBAM_SCOPE: Record<SectorId, { coverage: CbamCoverage; note: string }> = {
+  seramik: {
+    coverage: "kapsam dışı",
+    note: "Seramik ürünleri SKDM'nin bugünkü ürün listesinde yer almıyor. Yine de AB'li alıcılar tedarikçilerinden karbon verisi istiyor ve kapsamın genişlemesi gündemde.",
+  },
+  sut: {
+    coverage: "kapsam dışı",
+    note: "Süt ürünleri SKDM kapsamında değil. Perakende zincirleri ve AB'li alıcılar yine de ürün karbon ayak izi talep ediyor.",
+  },
+  otomotiv: {
+    coverage: "kısmen",
+    note: "Demir-çelik ve alüminyumdan ürünler (ör. cıvata, bağlantı elemanları) kapsamda olabilir. Durum ürünün gümrük koduna göre değişir.",
+  },
+};
+
+/* ── Bank view ───────────────────────────────────────────────────────── */
+
+/**
+ * PLACEHOLDER green-loan eligibility rule: a facility qualifies when the
+ * roadmap brings it to `minGradeAfter` or better, OR improves it by at
+ * least `minClassGain` classes.
+ */
+export const BANK_RULE = {
+  minGradeAfter: "B" as Grade,
+  minClassGain: 2,
+} as const;
+
+/**
+ * Anonymous SAMPLE portfolio for the bank view. Invented example inputs
+ * around the placeholder sector medians — not real facilities.
+ */
+export const DEMO_PORTFOLIO: { id: string; sector: SectorId; production: number; electricityKwh: number; naturalGasSm3: number; hasCompressedAir: boolean; hasWasteHeatRecovery: boolean; hasEnergyMonitoring: boolean }[] = [
+  { id: "Tesis 01", sector: "seramik", production: 50_000, electricityKwh: 6_500_000, naturalGasSm3: 6_400_000, hasCompressedAir: true, hasWasteHeatRecovery: false, hasEnergyMonitoring: false },
+  { id: "Tesis 02", sector: "seramik", production: 120_000, electricityKwh: 12_600_000, naturalGasSm3: 11_200_000, hasCompressedAir: true, hasWasteHeatRecovery: true, hasEnergyMonitoring: true },
+  { id: "Tesis 03", sector: "seramik", production: 30_000, electricityKwh: 4_900_000, naturalGasSm3: 5_300_000, hasCompressedAir: true, hasWasteHeatRecovery: false, hasEnergyMonitoring: false },
+  { id: "Tesis 04", sector: "sut", production: 40_000, electricityKwh: 3_900_000, naturalGasSm3: 1_150_000, hasCompressedAir: true, hasWasteHeatRecovery: false, hasEnergyMonitoring: false },
+  { id: "Tesis 05", sector: "sut", production: 25_000, electricityKwh: 1_950_000, naturalGasSm3: 640_000, hasCompressedAir: true, hasWasteHeatRecovery: true, hasEnergyMonitoring: false },
+  { id: "Tesis 06", sector: "sut", production: 15_000, electricityKwh: 1_650_000, naturalGasSm3: 520_000, hasCompressedAir: false, hasWasteHeatRecovery: true, hasEnergyMonitoring: false },
+  { id: "Tesis 07", sector: "otomotiv", production: 8_000, electricityKwh: 8_100_000, naturalGasSm3: 360_000, hasCompressedAir: true, hasWasteHeatRecovery: false, hasEnergyMonitoring: true },
+  { id: "Tesis 08", sector: "otomotiv", production: 12_000, electricityKwh: 9_400_000, naturalGasSm3: 410_000, hasCompressedAir: true, hasWasteHeatRecovery: false, hasEnergyMonitoring: true },
+  { id: "Tesis 09", sector: "otomotiv", production: 5_000, electricityKwh: 7_200_000, naturalGasSm3: 300_000, hasCompressedAir: true, hasWasteHeatRecovery: false, hasEnergyMonitoring: false },
+];
 
 export const DEMO_DATA_NOTICE =
   "Demo verisi — gerçek değerler VAT etüt veritabanından gelecek.";

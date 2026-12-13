@@ -10,7 +10,8 @@ import { ThemeToggle } from "./ThemeToggle";
 const links = [
   { href: "/", label: "Ana sayfa", short: "Ana sayfa" },
   { href: "/degerlendir", label: "Tesisini notla", short: "Notla" },
-  { href: "/is-modeli", label: "İş modeli", short: "İş modeli" },
+  { href: "/banka", label: "Banka", short: "Banka" },
+  { href: "/is-modeli", label: "İş modeli", short: "Model" },
 ];
 
 export function SiteHeader() {
@@ -32,19 +33,19 @@ export function SiteHeader() {
         scrolled ? "border-b border-cream/10 bg-navy/80 shadow-xl shadow-black/20 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-8">
         <Link href="/" className="flex items-center" aria-label="VAT Skor ana sayfa">
           <BrandMark />
         </Link>
-        <div className="flex items-center gap-2">
-        <nav className="flex items-center gap-1 rounded-full border border-cream/10 bg-cream/5 p-1 text-sm backdrop-blur sm:text-base">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+        <nav className="flex items-center gap-0.5 rounded-full border border-cream/10 bg-cream/5 p-1 text-[13px] sm:gap-1 backdrop-blur sm:text-base">
           {links.map((l) => {
             const active = isActive(l.href);
             return (
               <Link
                 key={l.href}
                 href={l.href}
-                className={`relative rounded-full px-2.5 py-1.5 whitespace-nowrap transition-colors sm:px-4 ${
+                className={`relative rounded-full px-2 py-1.5 whitespace-nowrap transition-colors sm:px-4 ${
                   active ? "text-navy" : "text-cream/75 hover:text-cream"
                 } ${l.href === "/" ? "hidden md:block" : ""}`}
               >
