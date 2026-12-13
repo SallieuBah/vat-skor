@@ -87,7 +87,7 @@ export function ReportView({ input }: { input: FacilityInput }) {
       // Clipboard can be blocked; the demo message is still shown.
     }
     setShared(true);
-    setTimeout(() => setShared(false), 5000);
+    setTimeout(() => setShared(false), 8000);
   }
 
   return (
@@ -445,7 +445,10 @@ export function ReportView({ input }: { input: FacilityInput }) {
               exit={{ opacity: 0 }}
               className="flex items-center gap-2 rounded-full bg-accent/15 px-4 py-2 text-base text-accent"
             >
-              <Check className="h-4 w-4" /> Rapor bağlantısı kopyalandı. (Demo: gerçek banka paylaşımı Aşama 3&apos;te.)
+              <Check className="h-4 w-4" /> Rapor bağlantısı kopyalandı.
+              <Link href="/banka" className="inline-flex items-center gap-1 font-bold underline-offset-4 hover:underline">
+                Bankanın ekranını gör <ArrowRight className="h-4 w-4" />
+              </Link>
             </motion.p>
           )}
         </AnimatePresence>
